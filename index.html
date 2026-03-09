@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Limco Abacus Summer Camp</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:url("https://images.unsplash.com/photo-1503676260728-1c00da094a0b") no-repeat center/cover;
+min-height:100vh;
+}
+
+.overlay{
+background:rgba(0,0,0,0.75);
+min-height:100vh;
+padding:20px;
+color:white;
+}
+
+header{
+text-align:center;
+margin-bottom:20px;
+}
+
+header h1{
+font-size:30px;
+}
+
+.age{
+margin-top:8px;
+font-size:16px;
+color:#ffd700;
+font-weight:bold;
+}
+
+/* highlighted date */
+
+.date{
+background:#ff6600;
+padding:12px;
+border-radius:10px;
+font-size:18px;
+font-weight:bold;
+text-align:center;
+margin:20px auto;
+max-width:500px;
+box-shadow:0 6px 20px rgba(0,0,0,0.5);
+}
+
+.activities{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+}
+
+/* card */
+
+.card{
+background:white;
+color:black;
+border-radius:15px;
+width:320px;
+padding:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.5);
+transition:0.35s;
+position:relative;
+overflow:hidden;
+}
+
+/* pop-out */
+
+.card:hover{
+transform:translateY(-12px) scale(1.03);
+box-shadow:0 20px 40px rgba(0,0,0,0.6);
+}
+
+/* shine */
+
+.card::before{
+content:"";
+position:absolute;
+top:0;
+left:-100%;
+width:100%;
+height:100%;
+background:linear-gradient(
+120deg,
+transparent,
+rgba(255,255,255,0.6),
+transparent
+);
+transition:0.6s;
+}
+
+.card:hover::before{
+left:100%;
+}
+
+.card img{
+width:100%;
+height:180px;
+object-fit:cover;
+border-radius:10px;
+margin-bottom:10px;
+}
+
+.card h2{
+color:#ff6600;
+margin-bottom:10px;
+}
+
+.card ul{
+padding-left:18px;
+line-height:1.6;
+}
+
+.register-btn{
+display:block;
+text-align:center;
+margin:40px auto;
+padding:15px;
+width:260px;
+background:#ff6600;
+color:white;
+font-size:18px;
+font-weight:bold;
+border-radius:30px;
+text-decoration:none;
+box-shadow:0 6px 20px rgba(0,0,0,0.5);
+}
+
+.register-btn:hover{
+background:#e05500;
+transform:scale(1.05);
+}
+
+/* mobile */
+
+@media (max-width:600px){
+
+.activities{
+flex-direction:column;
+align-items:center;
+}
+
+.card{
+width:100%;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+<header>
+
+<h1>Limco Abacus Summer Camp</h1>
+
+<div class="age">Age Group : 7 Years to 14 Years</div>
+
+</header>
+
+<div class="date">
+Camp Starts From: 21st April, 2026 to 30th May, 2026<br>
+Course Period: 10 Days  <b>(Limited Seats 10 Sudents In One Batch)</b>
+</div>
+
+<div class="activities">
+
+<div class="card">
+
+<img src="https://i.ytimg.com/vi/4EdDHQAC10g/hq720.jpg">
+
+<h2>Smart Writing (Gujarati / Cursive English)</h2>
+
+<ul>
+<li>Improve handwriting speed</li>
+<li>Better exam presentation</li>
+<li>Boost confidence in writing</li>
+<li>Increase focus and creativity</li>
+<li>Learn smart writing techniques</li>
+</ul>
+
+</div>
+
+<div class="card">
+
+<img src="https://media.ipassio.com/media/blog/benefits-of-solving-rubiks-cube/blog_icon/benefits-of-solving-rubiks-cube.jpg">
+
+<h2>Rubik's Cube</h2>
+
+<ul>
+<li>Improve problem solving skills</li>
+<li>Boost brain development</li>
+<li>Increase concentration</li>
+<li>Enhance logical thinking</li>
+<li>Fun brain training activity</li>
+</ul>
+
+</div>
+
+<div class="card">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqUCouhQR5TARPWkMJsZbiEUlkEg89m1Zzug&s">
+
+<h2>Basic Abacus</h2>
+
+<ul>
+<li>Improve mental math skills</li>
+<li>Increase calculation speed</li>
+<li>Boost memory power</li>
+<li>Develop concentration</li>
+<li>Strong foundation in mathematics</li>
+</ul>
+
+</div>
+
+</div>
+
+<a href="register.html" class="register-btn">
+Register for Summer Camp
+</a>
+
+</div>
+
+</body>
+</html>

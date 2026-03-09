@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Summer Camp Registration</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f") no-repeat center/cover;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.overlay{
+background:rgba(0,0,0,0.7);
+width:100%;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.form-box{
+background:white;
+padding:25px;
+border-radius:15px;
+width:100%;
+max-width:360px;
+box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+
+h2{
+text-align:center;
+margin-bottom:20px;
+color:#ff6600;
+}
+
+.input{
+margin-bottom:15px;
+}
+
+.input input,
+.input textarea{
+width:100%;
+padding:10px;
+border-radius:8px;
+border:1px solid #ccc;
+font-size:14px;
+}
+
+textarea{
+resize:none;
+height:80px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#ff6600;
+color:white;
+border:none;
+border-radius:10px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+background:#e05500;
+}
+
+.info{
+margin-top:15px;
+text-align:center;
+font-weight:bold;
+color:red;
+}
+
+/* Popup */
+
+.popup{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 10px 40px rgba(0,0,0,0.6);
+text-align:center;
+display:none;
+width:300px;
+}
+
+.popup h3{
+color:#ff6600;
+margin-bottom:10px;
+}
+
+.popup button{
+margin-top:10px;
+padding:10px 15px;
+background:#ff6600;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+<div class="form-box">
+
+<h2>Summer Camp Registration</h2>
+
+<form id="campForm">
+
+<div class="input">
+<input type="text" name="name" placeholder="Full Name" required>
+</div>
+
+<div class="input">
+<input type="tel" name="phone" placeholder="Parents Contact No" required>
+</div>
+
+<div class="input">
+<input type="number" name="age" placeholder="Age" required>
+</div>
+
+<div class="input">
+<textarea name="address" placeholder="Address" required></textarea>
+</div>
+
+<button type="submit">Submit Registration</button>
+
+</form>
+
+<div class="info">
+For More Information Call On<br>
+📞 9913462976
+</div>
+
+</div>
+
+</div>
+
+<!-- Success Popup -->
+
+<div class="popup" id="popup">
+
+<h3>Registration Completed</h3>
+
+<p>Your registration is completed.<br>We will call you soon.</p>
+
+<button onclick="closePopup()">OK</button>
+
+</div>
+
+<script>
+
+const scriptURL = "https://script.google.com/macros/s/AKfycbzKQ-LK0FA-JaVB3O9UfmCxalt-9kGHR10oRzY0OMOcvDRQr5OE_zEkQrzURH7x4JWsqw/exec";
+
+const form = document.getElementById("campForm");
+
+form.addEventListener("submit", function(e){
+
+e.preventDefault();
+
+fetch(scriptURL,{
+method:"POST",
+body:new FormData(form)
+})
+.then(response=>{
+document.getElementById("popup").style.display="block";
+form.reset();
+})
+.catch(error=>{
+alert("Error submitting form");
+});
+
+});
+
+function closePopup(){
+document.getElementById("popup").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
